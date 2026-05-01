@@ -1,0 +1,23 @@
+:root{--bg:#f7f7fb;--card:#fff;--accent:#3b82f6;--muted:#666}
+*{box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial}
+body{margin:0;background:var(--bg);color:#111}
+header{padding:28px 20px;text-align:center;background:linear-gradient(90deg,#eef2ff,transparent)}
+header h1{margin:0;font-size:28px}
+main{display:grid;grid-template-columns:1fr 320px;gap:20px;padding:20px;max-width:1000px;margin:20px auto}
+section{background:var(--card);padding:16px;border-radius:8px;box-shadow:0 1px 4px rgba(10,10,20,0.05)}
+form label{display:block;margin-bottom:8px;font-size:14px}
+input,textarea,select{width:100%;padding:8px;border:1px solid #ddd;border-radius:6px}
+button{background:var(--accent);color:white;padding:8px 12px;border:none;border-radius:6px;cursor:pointer}
+#events{list-style:none;padding:0;margin:0}
+#events li{padding:12px;border-bottom:1px solid #f0f0f5}
+footer{text-align:center;padding:12px;color:var(--muted)}
+
+@media(max-width:880px){main{grid-template-columns:1fr;padding:12px}}
+
+/* Map */
+#mapSection{grid-column:1 / -1}
+#map{height:320px;border-radius:8px;overflow:hidden}
+
+#locateBtn{background:transparent;border:1px solid #ddd;padding:6px 10px;border-radius:6px;cursor:pointer}
+#locateBtn:active{transform:translateY(1px)}
+

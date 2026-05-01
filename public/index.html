@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Local Loop</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Local Loop</h1>
+      <p>Find and post hyperlocal events and services in your neighborhood.</p>
+    </header>
+
+    <main>
+      <section id="mapSection">
+        <h2>Map</h2>
+        <div id="map"></div>
+        <div style="display:flex;gap:8px;margin-top:8px;align-items:center">
+          <button id="locateBtn">Use my location</button>
+          <div style="font-size:13px;color:#555">Click on the map to pick a location for new posts.</div>
+        </div>
+      </section>
+
+      <section id="create">
+        <h2>Post an event or service</h2>
+        <form id="eventForm">
+          <label>Title<input name="title" required /></label>
+          <label>Date<input name="date" type="date" required /></label>
+          <input type="hidden" name="lat" />
+          <input type="hidden" name="lon" />
+          <label>Category<select name="category"><option>Events</option><option>Food</option><option>Study</option><option>Services</option></select></label>
+          <label>Description<textarea name="description"></textarea></label>
+          <button type="submit">Post</button>
+        </form>
+      </section>
+
+      <section id="filters">
+        <h2>Browse</h2>
+        <label>Category<select id="filterCategory"><option value="">All</option><option>Events</option><option>Food</option><option>Study</option><option>Services</option></select></label>
+        <label>Text search <input id="textSearch" placeholder="search title or description" /></label>
+        <button id="applyFilters">Apply</button>
+      </section>
+
+      <section id="list">
+        <h2>Nearby Listings</h2>
+        <ul id="events"></ul>
+      </section>
+    </main>
+
+    <footer>
+      <small>Made with ♥ — Local Loop demo</small>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
